@@ -1,0 +1,248 @@
+{% include 'sitio/cabecera.html'%}
+<!doctype html>
+<html lang="en">
+<head>
+  <title>BENEFICIOS</title>
+  <!-- Required meta tags -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <!-- Bootstrap CSS v5.2.1 -->
+  <link href="/static/vendor/bootstrap-5.2.1/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/vendor/fonts/fonts.css" rel="stylesheet">
+  <style>
+    body {
+      /* Establecer el color de fondo */
+      
+      background-image: url('static/imag/108167.jpg');
+      background-repeat: no-repeat;
+      background-size: cover;
+    }
+
+    .container {
+      margin-top: 40px;
+    }
+
+    .center-text {
+        text-align: center;
+        color: white;
+        font-size: 48px;
+        padding: 10px; /* Añade un poco de espacio alrededor del texto */
+        font-weight: bold;
+        font-family: 'Cormorant Garamond', serif;
+    }
+    .subtitulo {
+        text-align: center;
+        font-size: 30px; /* Tamaño de fuente más pequeño para el subtítulo */
+        color: whitesmoke; /* Color de fuente para el subtítulo */
+        font-family: 'Cormorant Garamond', serif;
+    }
+    .card {
+        background-color: white; 
+        text-align: center;
+        border-color:rgb(18, 201, 18);
+        font-family: 'Arya', sans-serif;
+    }
+    .custom-image {
+    
+    object-fit: cover; /* Asegura que la imagen se ajuste al tamaño especificado sin distorsionarse */
+    }
+    .modal-content {
+    background-color: rgba(12, 12, 12, 0.5); /* Cambia los valores para ajustar el color y la transparencia */
+    color: white;
+    font-family: 'Arya', sans-serif;
+    font-size: 20px;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1 class="center-text">Beneficios Sobre El Uso De Tecnologías En El Sector Agropecuario</h1>
+    <p class="subtitulo">Descubre las ventajas que ofrecen las tecnologías modernas.</p>
+    <div class="row">
+      <div class="col-md-4">
+        <div class="card mb-4">
+          <img src="{{ url_for('static', filename='imag/_1d06ffb6-3412-43be-b50d-0ac464c4dc83.jpeg') }}"  class="card-img-top custom-image" alt="Beneficio 1">
+          <div class="card-body">
+            <h5 class="card-title">AHORRO DE TIEMPO Y ESFUERZO</h5>
+            <a href="#" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#modalBeneficio1">Más Información</a>
+          </div>
+        </div>
+      </div>
+      <!-- Modal -->
+    <div class="modal fade" id="modalBeneficio1" tabindex="-1" aria-labelledby="modalBeneficio1Label" aria-hidden="true">
+        <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+            <h5 class="modal-title " id="modalBeneficio1Label">AHORRO DE TIEMPO Y ESFUERZO</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+            <p class="text-center" style="font-size: 16px; line-height: 1.6em;">En el contexto específico de la ganadería, el ahorro de tiempo y esfuerzo es importante en la ganadería porque mejora significativamente la eficiencia y efectividad de los procesos ganaderos lo que puede aumentar la productividad. Un sistema de información ganadero ayuda a prevenir problemas más rápidamente, como la identificación temprana de problemas, como enfermedades, de esta manera puede salvar de los animales y evitar pérdidas económicas.</p>
+            <!-- Puedes agregar aquí más contenido si lo deseas -->
+            </div>
+            <div class="modal-footer">
+            <button type="button" class="btn btn-success" data-bs-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+        </div>
+    </div>
+      <div class="col-md-4">
+        <div class="card mb-4">
+          <img src="{{ url_for('static', filename='imag/_0f300a82-3fa6-4c74-ae18-5efd34667ece.jpeg') }}" class="card-img-top custom-image" alt="Beneficio 2">
+          <div class="card-body">
+            <h5 class="card-title">ACCESO A LA INFORMACIÓN</h5>
+            <a href="#" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#modalBeneficio2">Más Información</a>
+          </div>
+        </div>
+      </div>
+      <!-- Modal -->
+    <div class="modal fade" id="modalBeneficio2" tabindex="-1" aria-labelledby="modalBeneficio2Label" aria-hidden="true">
+        <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+            <h5 class="modal-title " id="modalBeneficio2Label">ACCESO A LA INFORMACIÓN</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+            <p class="text-center" style="font-size: 16px; line-height: 1.6em;">Los usuarios pueden acceder a los datos en tiempo real. Esto significa que la información esta disponible de manera instantánea y los usuarios pueden tomar decisiones más rápidas. Esto puede ahorrar tiempo que se dedicaría a buscar información en documentos o registros físicos.</p>
+            <!-- Puedes agregar aquí más contenido si lo deseas -->
+            </div>
+            <div class="modal-footer">
+            <button type="button" class="btn btn-success" data-bs-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+        </div>
+    </div>
+      <div class="col-md-4">
+        <div class="card mb-4">
+          <img src="{{ url_for('static', filename='imag/_50e71ff9-b603-449b-b6da-6fa14bd0ea90.jpeg') }}" class="card-img-top custom-image" alt="Beneficio 3">
+          <div class="card-body">
+            <h5 class="card-title">GESTIÓN Y TOMA DE DECISIONES</h5>
+            <a href="#" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#modalBeneficio3">Más Información</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Modal -->
+    <div class="modal fade" id="modalBeneficio3" tabindex="-1" aria-labelledby="modalBeneficio3Label" aria-hidden="true">
+        <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+            <h5 class="modal-title " id="modalBeneficio3Label">GESTIÓN Y TOMA DE DECISIONES</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+            <p class="text-center" style="font-size: 16px; line-height: 1.6em;">Un sistema de información ganadero proporcionar información valiosa sobre el rendimiento de la producción y el estado de salud del ganado, lo que puede ayudar a los productores a tomar decisiones más informadas sobre la gestión de su operación de acuerdo con datos proporcionados por el sistema</p>
+            <!-- Puedes agregar aquí más contenido si lo deseas -->
+            </div>
+            <div class="modal-footer">
+            <button type="button" class="btn btn-success" data-bs-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+        </div>
+    </div>
+    <div class="row">
+      <div class="col-md-4">
+        <div class="card mb-4">
+          <img src="{{ url_for('static', filename='imag/_e4dab0e0-a7be-430e-b2fb-ec91c1afed28.jpeg') }}" class="card-img-top custom-image" alt="Beneficio 4">
+          <div class="card-body">
+            <h5 class="card-title">SEGURIDAD DEL SECTOR </h5>
+            <a href="#" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#modalBeneficio4">Más Información</a>
+          </div>
+        </div>
+      </div>
+      <!-- Modal -->
+    <div class="modal fade" id="modalBeneficio4" tabindex="-1" aria-labelledby="modalBeneficio4Label" aria-hidden="true">
+        <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+            <h5 class="modal-title " id="modalBeneficio4Label">SEGURIDAD DEL SECTOR</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+            <p class="text-center" style="font-size: 16px; line-height: 1.6em;">En cuanto al abigeato en el sector ganadero en Colombia siempre ha sido una de las principales amenazas que enfrentan los ganaderos, este problema más allá de afectar el flujo de caja y la productividad del sector. Por medio del sistema de información ganadero se envían alertas de acuerdo con la delimitación del terreno al igual que la actividad de movimiento del animal.</p>
+            <!-- Puedes agregar aquí más contenido si lo deseas -->
+            </div>
+            <div class="modal-footer">
+            <button type="button" class="btn btn-success" data-bs-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+        </div>
+    </div>
+      <div class="col-md-4">
+        <div class="card mb-4">
+          <img src="{{ url_for('static', filename='imag/_b0334a6f-d882-430b-bc62-2f6bd438c330.jpeg') }}" class="card-img-top custom-image" alt="Beneficio 5">
+          <div class="card-body">
+            <h5 class="card-title">IDENTIFICACIÓN DE PROBLEMAS </h5>
+            <a href="#" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#modalBeneficio5">Más Información</a>
+          </div>
+        </div>
+      </div>
+      <!-- Modal -->
+    <div class="modal fade" id="modalBeneficio5" tabindex="-1" aria-labelledby="modalBeneficio5Label" aria-hidden="true">
+        <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+            <h5 class="modal-title " id="modalBeneficio5Label">IDENTIFICACIÓN DE PROBLEMAS</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+            <p class="text-center" style="font-size: 16px; line-height: 1.6em;">La ganadería es un factor clave para el desarrollo sostenible en la agricultura. Ésta contribuye a la seguridad alimentaria, la nutrición, el alivio de la pobreza y el crecimiento económico. Mediante la adopción de las mejores prácticas, el sector puede reducir sus impactos ambientales y ser más eficiente en el uso de los recursos 1. Monitoreo de la ganadería. 
+
+              2. Salud y bienestar del ganado.
+              
+              3. Alimentación y nutrición.
+              
+              4. Registro de actividad del ganado.
+              
+              5. Seguimiento del crecimiento y ganancia de peso.</p>
+            <!-- Puedes agregar aquí más contenido si lo deseas -->
+            </div>
+            <div class="modal-footer">
+            <button type="button" class="btn btn-success" data-bs-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+        </div>
+    </div>
+      <div class="col-md-4">
+        <div class="card mb-4">
+          <img src="{{ url_for('static', filename='imag/_e4469de0-b590-472f-96d2-15b3c50fe9a4.jpeg') }}" class="card-img-top custom-image" alt="Beneficio 6">
+          <div class="card-body">
+            <h5 class="card-title">REDUCCIÓN DE HUELLA AMBIENTAL</h5>
+            <a href="#" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#modalBeneficio6">Más Información</a>
+          </div>
+        </div>
+      </div>
+      <!-- Modal -->
+    <div class="modal fade" id="modalBeneficio6" tabindex="-1" aria-labelledby="modalBeneficio6Label" aria-hidden="true">
+        <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+            <h5 class="modal-title " id="modalBeneficio6Label">REDUCCIÓN DE HUELLA AMBIENTAL</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+            <p class="text-center" style="font-size: 16px; line-height: 1.6em;">La nueva PAC mira hacia el pastoreo, no solo por ser una vía para lograr la reducción de las emisiones, sino porque es además una forma de aumentar la materia orgánica y la capacidad de sumidero de carbono atmosférico en el suelo. 
+
+              Es por ello que impulsar la ganadería sostenible es el reto que tiene Colombia para reducir el impacto ambiental de la producción lechera, implementando estrategias pecuarias que permitan reducir la huella de carbono, pero que no impliquen reducir la producción de leche, sino por el contrario, ser más productivos.</p>
+            <!-- Puedes agregar aquí más contenido si lo deseas -->
+            </div>
+            <div class="modal-footer">
+            <button type="button" class="btn btn-success" data-bs-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+        </div>
+    </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JavaScript Libraries -->
+  <script src="/static/vendor/popper/popper.min.js">
+  </script>
+  <script src="/static/vendor/bootstrap-5.2.1/bootstrap.min.js">
+  </script>
+</body>
+
+</html>
+{% include 'sitio/pie.html'%}

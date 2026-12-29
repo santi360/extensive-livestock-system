@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Alertas</title>
+    <script src="/static/vendor/jquery/jquery.min.js"></script>
+    <link rel="icon" href="{{ url_for('static', filename='imag/aer48-577lm-001.ico') }}" type="image/x-icon">
+    <link
+      href="/static/vendor/bootstrap-5.3.0-alpha1/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="/static/vendor/bootstrap-icons/bootstrap-icons.css"
+    />
+    <link rel="stylesheet" href="/static/vendor/fontawesome/css/all.min.css">
+  </head>
+  <style>
+    /* Cambiar el color de las líneas de la tabla a verde */
+.table-bordered tbody tr {
+    border-color: #009900; /* Cambia el color del borde a verde (#009900) */
+}
+/* Cambiar el color de los títulos de las columnas a verde */
+.table thead th {
+    color: #009900; /* Cambia el color del texto a verde (#009900) */
+    border-color: #009900; /* Cambia el color del borde a verde (#009900) */
+    border-width: 1px; /* Cambia el ancho del borde a 1 píxel (ajusta según lo necesites) */
+    border-style: solid; /* Establece el estilo del borde como sólido */
+}
+/* Cambia el color del ícono de búsqueda a verde */
+.ver-custom .input-group-text i {
+    color: #009900;
+}
+/* Define una clase personalizada para la tarjeta con fondo verde */
+.card-verde-custom {
+  background-color: #afe99f; /* Color de fondo verde */
+    color: green; /* Cambia el color del texto a blanco o el que prefieras */
+    box-shadow: 0 0 5px green; /* Cambia la sombra si lo deseas */
+}
+    /* Define una clase personalizada para el botón verde personalizado */
+.btn-verde-custom {
+    background: linear-gradient(180deg, green, #00cc99); /* Degradado de azul morado a azul verdoso */
+    color: #fff; /* Cambia el color del texto a blanco o el que prefieras */
+}
+/* Establece un estilo de hover para el botón */
+.btn-verde-custom:hover {
+    background: linear-gradient(180deg, rgb(2, 42, 2), #03eab0); /* Degradado de azul morado a azul verdoso */
+    color: #fff; /* Cambia el color del texto a blanco o el que prefieras */
+}
+    .container{
+      color: #009900;
+    }
+   
+    nav,
+    .offcanvas {
+      border: 1px solid #009900;
+    }
+    .navbar-toggler {
+      border: none;
+      color: #009900;
+    }
+    .navbar-toggler:focus {
+      outline: none;
+      box-shadow: none;
+    }
+      .navbar-nav > li:hover {
+        background-color: #2bc37f;
+    }
+    .navbar-brand,
+  .nav-link {
+    color: #009900; /* Cambia color del texto*/
+  }
+  .navbar-logo {
+    margin: 0 auto; /* Empuja el logotipo hacia el centro */
+    display: block; /* Asegura que ocupe todo el ancho disponible */
+    max-height: 40px; /* Ajusta el tamaño máximo del logotipo (puedes cambiarlo según tus necesidades) */
+}
+.iniciales-logo {
+    width: 40px; /* Ajusta el tamaño según tus necesidades */
+    height: 40px; /* Ajusta el tamaño según tus necesidades */
+    background-color: #009900; /* Color de fondo del logo */
+    color: #ffffff; /* Color del texto (iniciales) */
+    font-size: 15px; /* Tamaño de fuente de las iniciales */
+    font-weight: bold; /* Grosor de fuente */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%; /* Hace que el logo sea circular */
+}
+.modal-custom-left {
+    
+    position: fixed;
+    top: 0;
+    left: 0;
+    margin: 0;
+    width: auto; 
+}
+.modal-backdrop {
+    background-color: transparent; /* Fondo transparente */
+    backdrop-filter: none; /* No aplicar desenfoque al fondo */
+    opacity: 1; /* Opacidad normal para no oscurecer el fondo */
+}
+.usuario:hover {
+    cursor: pointer;
+}
+option {
+        font-size: 16px;
+    }
+  </style>
+  <body>
+    <!-- MENU START  -->
+    <nav class="navbar navbar-dark">
+      <!-- NAV CONTAINER START -->
+      <div class="container-fluid">
+        <div class="usuario" id="usuarioLogo">
+            <div class="iniciales-logo">{{ session['usuario'] }}</div>
+        </div>
+        <div class="navbar-brand">
+            <img src="{{ url_for('static', filename='imag/unnamed.png') }}" alt="Logo" class="navbar-logo">
+        </div>
+
+        <!-- NAV BUTTON  -->
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="offcanvas"
+          data-bs-target="#menuLateral"
+        >
+          <span class="fas fa-bars"></span>
+        </button>
+        <!-- OFFCANVAS MAIN CONTAINER START -->
+        <section
+          class="offcanvas offcanvas-end"
+          id="menuLateral"
+          tabindex="-1"
+        >
+          <div class="offcanvas-header" data-bs-theme="dark">
+            <h5 class="offcanvas-title text-dark">ALERTAS</h5>
+            <button
+              class="btn-close"
+              type="button"
+              aria-label="Close"
+              data-bs-dismiss="offcanvas"
+            ></button>
+          </div>
+          <!-- OFF CANVAS MENU LINKS  START-->
+          <div
+            class="offcanvas-body d-flex flex-column justify-content-between px-0"
+          >
+            <ul class="navbar-nav fs-5 justify-content-evenly">
+              <li class="nav-item p-3 py-md-1">
+                <a href="/admin/conexión" class="nav-link">Conexión</a>
+              </li>
+              <li class="nav-item p-3 py-md-1">
+                <a href="/admin/" class="nav-link">Mapa</a>
+              </li>
+              <li class="nav-item p-3 py-md-1">
+                <a href="/admin/datos_adicionales" class="nav-link">Datos Adicionales</a>
+              </li>
+              <li class="nav-item p-3 py-md-1">
+                <a href="/admin/alerta" class="nav-link">Alertas</a>
+              </li>
+              {% if session['tipo_usuario'] == 'administrador' %}
+              <li class="nav-item p-3 py-md-1">
+                <a href="/admin/conexión/descargar" class="nav-link">Descargar</a>
+              </li>
+              <li class="nav-item p-3 py-md-1">
+                <a href="/admin/registro_propietario" class="nav-link">Agregar Usuario</a>
+              </li>
+              {% endif %}
+            </ul>
+            <!-- enlaces redes sociales -->
+            <div class="align-self-center py-3">
+              <a href="https://twitter.com/"><i class="bi bi-twitter px-2 text-dark fs-2"></i></a>
+              <a href="https://www.facebook.com/"><i class="bi bi-facebook px-2 text-dark fs-2"></i></a>
+              <a href="https://github.com/"><i class="bi bi-github px-2 text-dark fs-2"></i></a>
+              <a href="https://web.whatsapp.com/"><i class="bi bi-whatsapp px-2 text-dark fs-2"></i></a>
+            </div>
+          </div>
+        </section>
+        <!-- OFFCANVAS MAIN CONTAINER END  -->
+      </div>
+    </nav>
+    <!-- Modal para mostrar enlaces -->
+    <div class="modal fade" id="enlacesModal" tabindex="-1" aria-labelledby="enlacesModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-custom-left">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="enlacesModalLabel">Cuenta de Usuario</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                  <p>Nombre: {{ session['nombre_completo'] }}</p>
+                  <p>Correo: {{ session['correo'] }}</p>
+                  <hr> <!-- Una línea horizontal para separar los enlaces -->
+                  <a class="nav-item nav-link" href="/">Sitio Web</a>
+                  <a class="nav-item nav-link" href="cerrar">Cerrar</a>
+                </div>
+              </div>
+            </div>
+        </div>
+    </div>
+    <br>
+    <br>
+    <!-- cuerpo -->
+    <div class="container">
+        <div class="text-center">
+        <h1 class="fw-bold center-text">ALERTA</h1>
+        <div class="d-flex justify-content-start">
+          <a href="/admin/alerta" class="btn btn-verde-custom me-2">Contactos</a>
+          <a href="/admin/alerta_regla" class="btn btn-verde-custom ms-2">Reglas</a>
+          <a href="/admin/alarma_not" class="btn btn-verde-custom ms-2">Alertas</a>
+        </div>
+        </div>
+        <br>
+        <div class="row">
+            <div class="col-5">
+                <div class="card card-verde-custom">
+                    <div class="card-header">
+                        Detalles
+                    </div>
+                    <div class="card-body">
+                       <form action="/admin/alerta_regla/guardar" method="post" enctype="multipart/form-data">
+    
+                        <div class="mb-3">
+                            <label for="txtregla" class="form-label">Nombre de la regla</label>
+                            <input type="text"
+                                class="form-control form-control-sm" name="txtregla" id="txtregla" aria-describedby="helpId" placeholder="introducir nombre de la regla">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="tipoalerta" class="form-label">Tipo De Alerta</label>
+                            <select class="form-select form-select-sm" name="tipoalerta" id="tipoalerta">
+                                  <option value="ALERTA 1">ALERTA 1</option>
+                                  <option value="ALERTA 2">ALERTA 2</option>
+                                  <option value="ALERTA 3">ALERTA 3</option>
+                                  <!-- Agrega más opciones aquí si es necesario -->
+                            </select>
+                          </div>      
+
+                        <div class="mb-3">
+                            <label for="txtContactos" class="form-label">Asignar Contacto</label>
+                            <select class="form-select form-select-sm" name="txtContactos" id="txtContactos">
+                              {% for scontacto in numerocont %}
+                                  <option value="{{ scontacto[0] }}">{{ scontacto[0] }}</option>
+                              {% endfor %}
+                          </select>
+                        </div>
+                        <button type="submit" class="btn btn-verde-custom ms-2">Agregar</button>                 
+                       </form>
+                       <br>
+                       <form  action="/activar_alarma" method="post" id="formularioPrueba">
+                       <button type="button" class="btn btn-verde-custom" id="btnPrueba">Prueba</button>
+                      </form>
+                    </div>
+                    
+                </div>
+                
+            </div>
+            <div class="col-7">
+              <div class="mb-3 ver-custom">
+                <label for="txtbuscar" class="form-label">Buscar</label>
+                <div class="input-group">
+                <input type="search" 
+                    class="form-control form-control-sm" name="txtbuscar" id="txtbuscar" aria-describedby="helpId" placeholder="Ingrese término de búsqueda">
+                    <span class="input-group-text"><i class="fas fa-search"></i></span>
+                </div>
+              </div>
+                <div class="table-responsive">
+                    <table id="tablaDatos" class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th scope="col">Nombre regla</th>
+                                <th scope="col">Tipo</th>                             
+                                <th scope="col">Contacto</th>
+                                <th scope="col">ACCIONES</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for alert_regla in alerta_regla %}
+                            <tr>
+                                <td>{{alert_regla[1]}}</td>
+                                <td>{{alert_regla[2]}}</td>
+                                <td>{{alert_regla[3]}}</td>
+                                
+                                
+                                <td><form action="/admin/alerta_regla/borrar" method="post">
+                                    <input value="{{alert_regla[0]}}" type="hidden" name="txtidreg" id="txtidreg">
+                                    <button type="submit" class="btn btn-verde-custom">Eliminar</button>
+                                    </form> 
+                                </td>
+    
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                
+            </div>
+            
+        </div>
+    </div>
+    <script>
+      document.getElementById('btnPrueba').addEventListener('click', function() {
+          // Obtén el valor seleccionado en el campo "Asignar Contacto"
+          var destinatario = document.getElementById('txtContactos').value;
+  
+          // Aquí puedes implementar la lógica para activar la alarma (si es necesario)
+  
+          // Luego, envía una solicitud POST a '/activar_alarma'
+          var xhr = new XMLHttpRequest();
+          xhr.open('POST', '/activar_alarma', true);
+          xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+          xhr.onreadystatechange = function() {
+              if (xhr.readyState === 4 && xhr.status === 200) {
+                  alert('Alarma activada y notificación enviada por correo electrónico.');
+              }
+          };
+  
+          var formData = 'txtContactos=' + encodeURIComponent(destinatario);
+          xhr.send(formData);
+      });
+  </script>
+    <script>
+        // JavaScript para abrir el modal al hacer clic en el logo del usuario
+        document.getElementById('usuarioLogo').addEventListener('click', function() {
+            var enlacesModal = new bootstrap.Modal(document.getElementById('enlacesModal'));
+            enlacesModal.show();
+        });
+    </script>
+    <script
+    src="/static/vendor/bootstrap-5.3.0-alpha1/bootstrap.bundle.min.js"
+  ></script>
+<script>
+    $(document).ready(function () {
+        $("#txtbuscar").on("keyup", function () {
+            var value = $(this).val();
+            $("#tablaDatos tbody tr").filter(function () {
+                $(this).toggle($(this).text().indexOf(value) > -1)
+            });
+        });
+    });
+</script>
+</body>
+</html>

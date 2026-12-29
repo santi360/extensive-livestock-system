@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <link rel="stylesheet" href="/static/vendor/fontawesome/css/all.min.css">
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/registro.css') }}">
+        <link rel="icon" href="{{ url_for('static', filename='imag/aer48-577lm-001.ico') }}" type="image/x-icon">
+        <title>REGISTRO</title>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+        <!-- Bootstrap CSS v5.2.1 -->
+        <link href="/static/vendor/bootstrap-5.2.1/bootstrap.min.css" rel="stylesheet">
+        <link href="/static/vendor/fonts/fonts.css" rel="stylesheet">
+        
+        <style>
+            body{
+                    /* Establecer la imagen de fondo */
+                    background-image: url("{{ url_for('static', filename='imag/imagelog.png') }}");
+                    /* Ajustar el tamaño de la imagen de fondo */
+                    background-size: cover;
+                    /* Centrar la imagen de fondo */
+                    background-position: center;
+                }              
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-2">
+                  
+                </div>
+                <div class="col-md-8">
+                    <br>
+                    <br>              
+                    {% if mensaje %}
+                    <br> 
+                    <div class="alert alert-danger" role="alert">
+                      <strong>{{ mensaje }}</strong>
+                  </div>
+                  {% endif %}  
+                    <div class="card">                       
+                    <div class="card-body">
+                      <div class="row">
+                        <div class="col-md-6"> <!-- Columna izquierda -->
+                          <!-- Aquí puedes colocar tu imagen -->
+                          <img src="{{ url_for('static', filename='imag/fotor-ai-2023092814584.png') }}"  class="img-fluid" alt="vcc">
+                        </div>
+                        <div class="col-md-6"> <!-- Columna derecha -->
+                        <form action="/registro" method="post">
+                          <br>
+                          <div class="title">
+                            REGISTRO DE AGROSALLE
+                            </div>
+                            <br>
+                            <div class="mb-3">
+                              <label for="txtNombre" class="form-label">
+                                <i class="fas fa-user fa-flip"  style="color: #260355;"></i>
+                                Nombre
+                              </label>
+                              <input type="text" class="form-control" name="txtNombre" id="txtNombre" aria-describedby="helpId" placeholder="Escriba su nombre">
+                             
+                            </div>
+                            <div class="mb-3">
+                              <label for="txtApellidos" class="form-label">
+                                <i class="fas fa-user fa-flip" style="color: #260355;"></i>
+                                Apellidos
+                              </label>
+                              <input type="text" class="form-control" name="txtApellidos" id="txtApellidos" aria-describedby="helpId" placeholder="Escriba sus apellidos">
+                              
+                            </div>
+                            <div class="mb-3">
+                                <label for="txtCorreo" class="form-label">
+                                  <i class="fas fa-envelope fa-flip" style="color: #260355;"></i>
+                                  Correo Electrónico
+                                </label>
+                                <input type="email" class="form-control" name="txtCorreo" id="txtCorreo" aria-describedby="helpId" placeholder="Escriba su correo electrónico">
+                                
+                              </div>
+                              <div class="mb-3">
+                                  <label for="txtPassword" class="form-label">
+                                    <i class="fas fa-lock fa-flip" style="color: #260355;"></i>
+                                    Contraseña
+                                  </label>
+                                  <input type="password" class="form-control" name="txtPassword" id="txtPassword" aria-describedby="helpId" placeholder="Escriba su contraseña">
+                                  
+                                </div>
+                                <br>
+                                <div class="mb-3" style="display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                                <button type="submit" class="btn btn-primary"><i class="fa-solid fa-person-circle-plus fa-fade"></i> REGISTRARSE</button>        
+                              </div>                       
+                          </form>
+                        </div>
+                        </div>
+                      </div>
+                      
+                      <div class="card-footer text-muted">
+                        <p class="login-link">¿Ya tienes una cuenta? <a href="/admin/login">Iniciar sesión</a></p>
+                    </div>
+                      </div>
+                </div>
+            
+            <div class="col-4">
+             
+            </div>
+          </div>
+        </div>
+    <!-- Modal de Registro Exitoso -->
+  <div class="modal fade" id="registroExitosoModal" tabindex="-1" role="dialog" aria-labelledby="registroExitosoModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="registroExitosoModalLabel">Registro Exitoso</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          ¡Felicidades! Tu registro ha sido exitoso.
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-primary" data-dismiss="modal">Aceptar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Fin del modal de Registro Exitoso -->
+  <!-- Bootstrap JavaScript Libraries -->
+  <script src="/static/vendor/popper/popper.min.js">
+  </script>
+  <script src="/static/vendor/bootstrap-5.2.1/bootstrap.min.js">
+  </script>
+ 
+  <!-- Script para mostrar el modal de Registro Exitoso -->
+  <script>
+    // Verificar si el mensaje de registro exitoso está presente en la página
+    var mensajeRegistro = "{{ mensaje }}";
+    if (mensajeRegistro === "Registro exitoso") {
+      // Mostrar el modal de Registro Exitoso
+      $(window).on('load', function() {
+        $('#registroExitosoModal').modal('show');
+      });
+    }
+  </script>
+</body>
+</html>
+  
+  

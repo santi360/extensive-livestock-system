@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <link rel="icon" href="{{ url_for('static', filename='imag/aer48-577lm-001.ico') }}" type="image/x-icon">
+    <title>Verificación de Correo Electrónico</title>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link
+      href="/static/vendor/bootstrap-5.3.0-alpha1/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="/static/vendor/bootstrap-icons/bootstrap-icons.css"
+    />
+</head>
+<body>
+  <h1>Verificación de Correo Electrónico</h1>
+  {% if mensaje %}
+        <p>{{ mensaje }}</p>
+    {% endif %}
+  <form method="POST" action="/verificar_correo">
+    <label for="codigo_verificacion">Código de Verificación:</label>
+    <input type="text" id="codigo_verificacion" name="codigo_verificacion" required>
+    <button type="submit">Verificar</button>
+  </form>
+</body>
+</html>

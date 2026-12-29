@@ -1,0 +1,89 @@
+{% include 'admin/cabecera.html'%}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Agrega tus estilos CSS personalizados aquí si es necesario -->
+</head>
+<style>
+    .table-responsive {
+        margin-left: 10px; /* Ajusta el valor del margen izquierdo según tus preferencias */
+        margin-right: 10px;
+    }
+        /* Cambiar el color de las líneas de la tabla a verde */
+.table-bordered tbody tr {
+    border-color: #009900; /* Cambia el color del borde a verde (#009900) */
+}
+/* Cambiar el color de los títulos de las columnas a verde */
+.table thead th {
+    color: #009900; /* Cambia el color del texto a verde (#009900) */
+    border-color: #009900; /* Cambia el color del borde a verde (#009900) */
+    border-width: 1px; /* Cambia el ancho del borde a 1 píxel (ajusta según lo necesites) */
+    border-style: solid; /* Establece el estilo del borde como sólido */
+}
+        /* Define una clase personalizada para el botón verde personalizado */
+.btn-verde-custom {
+    background: linear-gradient(180deg, green, #00cc99); /* Degradado de azul morado a azul verdoso */
+    color: #fff; /* Cambia el color del texto a blanco o el que prefieras */
+}
+/* Establece un estilo de hover para el botón */
+.btn-verde-custom:hover {
+    background: linear-gradient(180deg, rgb(2, 42, 2), #03eab0); /* Degradado de azul morado a azul verdoso */
+    color: #fff; /* Cambia el color del texto a blanco o el que prefieras */
+}
+    .container{
+      color: #009900;
+    }
+    .d-flex a {
+        margin-left: 10px; /* Ajusta el valor del margen izquierdo según tus preferencias */
+    }
+</style>
+<body>
+    <br>
+    <div class="text-center">
+        <h1 class="fw-bold center-text"style="color: green;">ALERTA</h1>
+        <div class="d-flex justify-content-start">
+          <a href="/admin/alerta" class="btn btn-verde-custom me-2">Contactos</a>
+          <a href="/admin/alerta_regla" class="btn btn-verde-custom ms-2">Reglas</a>
+          <a href="/admin/alarma_not" class="btn btn-verde-custom ms-2">Alertas</a>
+        </div>
+        </div>
+    <br>
+    <div class="table-responsive">
+        <table id="tablaDatos" class="table table-bordered">
+            <thead>
+                <tr>
+                    <th scope="col">Nombre de alerta</th>
+                    <th scope="col">Etiqueta</th>
+                    <th scope="col">Fecha-hora</th>                   
+                    <th scope="col">Indicador</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for alert in alert_reglap %}
+                <tr>
+                    <td>{{alert[0]}}</td>
+                    <td>{{alert[1]}}</td>
+                    <td>{{alert[2]}}</td>
+                    <td>{{alert[3]}}</td>
+
+                    
+                    <td><form action="/admin/alerta_reglap/desactivar" method="post">
+                        <input type="hidden" name="etiqueta" value="{{ alert[3] }}">
+                        <button type="submit" class="btn btn-verde-custom" name="desactivar" value="{{alert[1]}}">
+                            {% if alert[3] == 1 %}
+                                Desactivar
+                            {% else %}
+                                -
+                            {% endif %}
+                        </button>
+                        </form> 
+                    </td>
+
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+<script src="/static/vendor/turf/turf.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <title>Restablecimiento de Contraseña</title>
+    <!-- Agrega aquí tus enlaces a estilos CSS, fuentes o cualquier otro recurso necesario -->
+</head>
+<body>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6 offset-md-3">
+                <h2>Restablecimiento de Contraseña</h2>
+                {% if mensaje %}
+                <p>{{ mensaje }}</p>
+                {% endif %}
+                <form method="post" action="/restablecer-contrasena/{{ token }}">
+                    <div class="form-group">
+                        <label for="txtNuevaContrasena">Nueva Contraseña</label>
+                        <input type="password" class="form-control" id="txtNuevaContrasena" name="txtNuevaContrasena" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="txtConfirmarContrasena">Confirmar Contraseña</label>
+                        <input type="password" class="form-control" id="txtConfirmarContrasena" name="txtConfirmarContrasena" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Restablecer Contraseña</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <!-- Agrega aquí tus scripts JavaScript si es necesario -->
+</body>
+</html>

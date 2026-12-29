@@ -1,0 +1,162 @@
+{% include 'admin/cabecera.html'%}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+        
+    .nombre-campo {
+        color: #009900;
+        border: 1px solid #009900; /* Borde de 1px de color verde */
+        padding: 10px; /* Espaciado interno para las celdas */
+    }
+        /* Estilo CSS para ocultar la tabla inicialmente */
+        #tabla_conexion_etiqueta,
+        #tabla_datosa {
+            display: none;
+        }
+        /* Estilo para la tabla */
+    table {
+        margin: 0 auto; /* Esto centra horizontalmente la tabla */
+        border-collapse: collapse; /* Esto colapsa los bordes de las celdas */
+    }
+
+    /* Estilo para las celdas de la tabla (td) */
+    td {
+        padding: 10px; /* Espaciado interno para las celdas */
+        border: 1px solid #009900; /* Borde de 1px de color verde */
+    }
+    .contenedor-centrado {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center; /* Esto centra horizontalmente en la página */
+    }
+
+    /* Estilo para el campo de selección */
+    .campo-seleccion {
+        background-color: #009900;
+        color: white;
+    }
+
+    /* Estilo para el botón */
+    .boton-verde {
+        background-color: #009900;
+        color: white;
+    }
+
+    /* Estilo para el texto "Seleccionar Tabla:" */
+    .label-verde {
+        color: #009900;
+        font-weight: bold;
+    }
+    </style>
+</head>
+<body>
+    <br>
+    <div class="contenedor-centrado">
+    <form action="/admin/conexión/descargar" method="post">
+        <label for="tablaSeleccionada" class="label-verde">Seleccionar Tabla:</label>
+        <select name="tablaSeleccionada" id="tablaSeleccionada" class="campo-seleccion">
+            <option value="conexión_etiqueta">Tabla conexión_etiqueta</option>
+            <option value="datosa">Tabla datosa</option>
+            <option value="historial_movimientos_vacas">Tabla historial_movimientos_vacas</option>
+            <!-- Agrega más opciones si tienes más tablas para descargar -->
+        </select>
+        <button type="submit" class="boton-verde">Descargar</button>
+    </form>
+    </div>
+    <br>
+    <!-- Tabla de conexión_etiqueta -->
+    <table id="tabla_conexion_etiqueta">
+        <thead>
+            <tr>
+                <th class="nombre-campo">ID Etiqueta</th>
+                <th class="nombre-campo">Tipo de Sensor</th>
+                <th class="nombre-campo">Nombre de Sensor</th>
+                <th class="nombre-campo">Dirección del Sensor</th>
+                <th class="nombre-campo">RFID</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for etiqueta in conexión_etiqueta %}
+                <tr>
+                    <td>{{ etiqueta[0] }}</td>
+                    <td>{{ etiqueta[1] }}</td>
+                    <td>{{ etiqueta[2] }}</td>
+                    <td>{{ etiqueta[3] }}</td>
+                    <td>{{ etiqueta[4] }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- Tabla de datosa -->
+    <table id="tabla_datosa">
+        <thead>
+            <tr>
+                <th class="nombre-campo">ID Etiqueta</th>
+                <th class="nombre-campo">Raza</th>
+                <th class="nombre-campo">Fecha de Nacimiento</th>
+                <th class="nombre-campo">Peso Actual</th>
+                <th class="nombre-campo">Tipo Alimentación</th>
+                <th class="nombre-campo">Producción de Leche</th>
+                <th class="nombre-campo">Consumo</th>
+                <th class="nombre-campo">Sexo</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for dato in datosa %}
+                <tr>
+                    <td>{{ dato[0] }}</td>
+                    <td>{{ dato[1] }}</td>
+                    <td>{{ dato[2] }}</td>
+                    <td>{{ dato[3] }}</td>
+                    <td>{{ dato[4] }}</td>
+                    <td>{{ dato[5] }}</td>
+                    <td>{{ dato[6] }}</td>
+                    <td>{{ dato[7] }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+     <!-- Tabla de historial_movimientos_vacas -->
+     <table id="tabla_historial_movimientos_vacas">
+        <thead>
+            <tr>
+                <th class="nombre-campo">Id etiqueta</th>
+                <th class="nombre-campo">Latitud</th>
+                <th class="nombre-campo">Longitud</th>
+                <th class="nombre-campo">Temperatura</th>
+                <th class="nombre-campo">Fecha</th>          
+            </tr>
+        </thead>
+        <tbody>
+            {% for historial in movimientos_vacas %}
+                <tr>
+                    <td>{{ historial[0] }}</td>
+                    <td>{{ historial[1] }}</td>
+                    <td>{{ historial[2] }}</td>
+                    <td>{{ historial[3] }}</td>
+                    <td>{{ historial[4] }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <script>
+        // Función para mostrar u ocultar la tabla según la selección del usuario
+        document.getElementById("tablaSeleccionada").addEventListener("change", function() {
+            var tablaSeleccionada = this.value;
+            document.getElementById("tabla_conexion_etiqueta").style.display = tablaSeleccionada === "conexión_etiqueta" ? "table" : "none";
+            document.getElementById("tabla_datosa").style.display = tablaSeleccionada === "datosa" ? "table" : "none";
+            document.getElementById("tabla_historial_movimientos_vacas").style.display = tablaSeleccionada === "historial_movimientos_vacas" ? "table" : "none";
+        });
+    </script>
+</body>
+</html>
+
+

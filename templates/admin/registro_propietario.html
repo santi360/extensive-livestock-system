@@ -1,0 +1,86 @@
+{% include 'admin/cabecera.html'%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Título y enlaces a CSS y JavaScript -->
+    <style>
+        body {
+            text-align: center; /* Centra el contenido en la página */
+            font-family: Arial, sans-serif; /* Cambia la fuente del texto */
+        }
+
+        h1 {
+            font-size: 24px; /* Cambia el tamaño del título */
+        }
+
+        .form-container {
+            width: 300px; /* Establece un ancho para el contenedor del formulario */
+            margin: 0 auto; /* Centra el contenedor horizontalmente */
+        }
+
+        .form-label {
+            text-align: right; /* Alinea los etiquetas del formulario a la izquierda */
+        }
+
+        .form-control {
+            width: 100%; /* Asegura que los campos de entrada ocupen todo el ancho disponible */
+        }
+
+        button {
+            background-color: #009900; /* Cambia el color de fondo del botón */
+            color: white; /* Cambia el color del texto del botón */
+            padding: 10px 20px; /* Agrega espacio alrededor del botón */
+            border: none; /* Elimina el borde del botón */
+            cursor: pointer; /* Cambia el cursor al pasar sobre el botón */
+        }
+    </style>
+</head>
+<body>
+  <br>
+    <h1>Registro de Usuarios Propietarios</h1>
+    {% if mensaje %}
+    <div class="alert alert-info">{{ mensaje }}</div>
+    {% endif %}
+    <div class="form-container">
+        <form action="/admin/registro_propietario" method="post">
+            <!-- Campos del formulario para el registro de propietarios -->
+            <div class="mb-3">
+                <label for="txtNombres" class="form-label">
+                    Nombre
+                </label>
+                <input type="text" class="form-control" name="txtNombres" id="txtNombres" aria-describedby="helpId" placeholder="Escriba su nombre">
+            </div>
+
+            <div class="mb-3">
+                <label for="txtApellidoss" class="form-label">
+                    Apellidos
+                </label>
+                <input type="text" class="form-control" name="txtApellidoss" id="txtApellidoss" aria-describedby="helpId" placeholder="Escriba sus apellidos">
+            </div>
+            <div class="mb-3">
+                <label for="txtCorreos" class="form-label">
+                    Correo Electrónico
+                </label>
+                <input type="email" class="form-control" name="txtCorreos" id="txtCorreos" aria-describedby="helpId" placeholder="Escriba su correo electrónico">
+            </div>
+            <div class="mb-3">
+                <label for="txtPasswords" class="form-label">
+                    Contraseña
+                </label>
+                <input type="password" class="form-control" name="txtPasswords" id="txtPasswords" aria-describedby="helpId" placeholder="Escriba su contraseña">
+            </div>
+
+            <button type="submit">Registrar Propietario</button>
+        </form>
+    </div>
+    <form action="/admin/eliminar_propietario" method="post">
+      <label for="eliminarCorreo">Correo del propietario a eliminar:</label>
+      <input type="text" name="eliminarCorreo" id="eliminarCorreo">
+      <button type="submit">Eliminar Propietario</button>
+  </form>
+  
+  </div>
+  
+</body>
+</html>
+

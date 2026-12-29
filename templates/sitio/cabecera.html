@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+   
+    <link rel="icon" href="{{ url_for('static', filename='imag/aer48-577lm-001.ico') }}" type="image/x-icon">
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Bootstrap CSS v5.2.1 -->
+    <link href="/static/vendor/bootstrap-5.2.1/bootstrap.min.css" rel="stylesheet">
+    <!-- Enlace a la hoja de estilos específica de la cabecera -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/cabecera.css') }}">
+     <!-- Enlace a tu archivo styles.css -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <nav class="navbar navbar-expand navbar-light bg-light">
+        <img src="{{ url_for('static', filename='imag/image.png') }}" alt="Logo" class="navbar-logo">
+
+        <div class="nav navbar-nav ">
+            <a class="nav-item nav-link" href="/" > INICIO </a>
+            <a class="nav-item nav-link" href="/beneficios">BENEFICIOS</a>
+            <a class="nav-item nav-link" href="/admin/login">INGRESAR</a>
+        </div>
+    </nav>
+    
+</body>
+
+</html>

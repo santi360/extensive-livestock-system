@@ -1,0 +1,64 @@
+{% include 'sitio/cabecera.html'%}
+<!Doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <title>AGROCAMPO</title>
+  </head>
+  <body>
+  <section class="home">
+
+    <div class="carousel">
+      <div class="carousel-slider">
+          <div class="slide">
+            <img src="{{ url_for('static', filename='imag/pexels-pixabay-248337.jpg') }}" alt="Imagen 1">
+          </div>
+          <div class="slide">
+              <img src="{{ url_for('static', filename='imag/pexels-lukas-hartmann-1276237.jpg') }}" alt="Imagen 2">
+          </div>
+          <div class="slide">
+            <img src="{{ url_for('static', filename='imag/pexels-jonathan-petersson-1297307.jpg') }}" alt="Imagen 3">
+          </div>
+          <div class="slide">
+            <img src="{{ url_for('static', filename='imag/pexels-pixabay-33550.jpg') }}" alt="Imagen 4">
+          </div>
+          <!-- Agrega más imágenes aquí -->
+      </div>
+    </div>
+    <div class="cover">
+    
+      <div>
+        <h2>Bienvenidos</h2>
+        <p>Las etiquetas Ceres Tag ofrecen una variedad de funciones, como el seguimiento de la ubicación en tiempo real, el monitoreo de la actividad, los patrones de movimiento y el registro de la temperatura.</p>
+        <p class="lead">
+          <a class="btn btn-success btn-lg" href="/registro" type="button">REGISTRATE</a>
+        </p>
+      </div>
+    </div>
+    
+    
+  </section>
+  <script>
+    // Función para avanzar al siguiente slide
+    function nextSlide() {
+        const carouselSlider = document.querySelector('.carousel-slider');
+        const firstSlide = carouselSlider.firstElementChild;
+        carouselSlider.appendChild(firstSlide);
+    }
+
+    // Función para iniciar el carrusel y mover las imágenes automáticamente
+    function startCarousel() {
+        setInterval(nextSlide, 3000); // Cambia la imagen cada 3 segundos (ajusta el tiempo según tus preferencias)
+    }
+
+    // Inicia el carrusel cuando la página se haya cargado completamente
+    window.onload = startCarousel;
+  </script>
+  </body>
+  
+    
+  {% include 'sitio/pie.html'%}
+  
+  </html>

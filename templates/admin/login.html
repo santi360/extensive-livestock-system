@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <link rel="stylesheet" href="/static/vendor/fontawesome/css/all.min.css">
+  <link rel="icon" href="{{ url_for('static', filename='imag/aer48-577lm-001.ico') }}" type="image/x-icon">
+  <title>INICIO SESION</title>
+  <!-- Required meta tags -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <!-- Bootstrap CSS v5.2.1 -->
+  <link href="/static/vendor/bootstrap-5.2.1/bootstrap.min.css" rel="stylesheet">
+  <!-- Enlace a tu archivo login.css -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+  <link href="/static/vendor/fonts/fonts.css" rel="stylesheet">
+
+  <style>
+    body {
+      /* Establecer la imagen de fondo */
+      background-image: url("{{ url_for('static', filename='imag/imagelog.png') }}");
+      /* Ajustar el tamaño de la imagen de fondo */
+      background-size: cover;
+      /* Centrar la imagen de fondo */
+      background-position: center;
+    }
+    
+  </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-2">
+              
+            </div>
+            <div class="col-md-8">               
+                {% if mensaje %}  
+                <br>          
+                <div class="alert alert-danger" role="alert">
+                  <strong>{{ mensaje }}</strong> 
+                </div>
+                {% endif %}
+                    
+                <div class="card">
+                    <div class="card-body">
+                      <div class="row">
+                        <div class="col-md-6"> <!-- Columna izquierda -->
+                          <!-- Aquí puedes colocar tu imagen -->
+                          <img src="{{ url_for('static', filename='imag/fotor-ai-2023092814584.png') }}"  class="img-fluid" alt="Bv">
+                        </div>
+                        <div class="col-md-6"> <!-- Columna derecha -->
+                        <form action="/admin/login" method="post">
+                          <br> 
+                          <div class="title">
+                          BIENVENIDO A AGROSALLE
+                          </div>
+                          <br>
+                            <div class="mb-4">
+                              <label for="txtUsuario" class="form-label">
+                                <i class="fa-solid fa-envelopes-bulk fa-flip" style="color: #260355;"></i>
+                                E-mail
+                              </label>
+                              <input type="email" class="form-control" name="txtUsuario" id="txtUsuario" aria-describedby="helpId" placeholder="Escriba su usuario">
+                              
+                            </div>
+                            
+                            <div class="mb-5">
+                                <label for="txtPassword" class="form-label">
+                                  <i class="fa-solid fa-unlock-keyhole fa-flip" style="color: #260355;"></i>
+                                  Contraseña
+                                </label>
+                                <input type="password" class="form-control" name="txtPassword" id="txtPassword" aria-describedby="helpId" placeholder="Escriba su contraseña">
+                                
+                              </div>
+                              <div class="mb-3" style="display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                                <button type="submit" class="btn btn-primary"><i class="fa-solid fa-right-to-bracket fa-fade"></i>  INGRESAR</button>
+                            </div>
+                            <div class="mb-3" style="display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                                <button type="button" class="btn btn-primary" onclick="redirectToRegistro()"><i class="fa-solid fa-person-circle-plus fa-fade"></i> REGISTRARSE</button>
+                            </div>
+                            
+                        </form>
+                      </div>
+                    </div> 
+                    </div>
+                    <div class="card-footer text-muted">
+                      <p class="login-link">¿Has olvidado tu contraseña? <a href="/recuperar-contraseña">Olvidé mi contraseña</a></p>
+                  </div>
+                </div>
+                <script>
+                  function redirectToRegistro() {
+                      // Redireccionar a la página de registro
+                      window.location.href = "/registro";
+                  }
+              </script>
+            </div>
+            <div class="col-4">
+             
+            </div>
+            
+        </div>
+    </div>
+  <!-- Bootstrap JavaScript Libraries -->
+  <script src="/static/vendor/popper/popper.min.js">
+  </script>
+
+  <script src="/static/vendor/bootstrap-5.2.1/bootstrap.min.js">
+  </script>
+</body>
+</html>
