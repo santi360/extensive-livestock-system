@@ -1,0 +1,73 @@
+#map {
+    height: 90.7vh;
+    width: 100vw;
+}
+select{
+    margin-bottom: 2px;
+    margin-left: 0px;
+}
+nav,
+    .offcanvas {
+      border: 1px solid #009900;
+    }
+    .navbar-toggler {
+      border: none;
+      color: #009900;
+    }
+    .navbar-toggler:focus {
+      outline: none;
+      box-shadow: none;
+    }
+      .navbar-nav > li:hover {
+        background-color: #2bc37f;
+    }
+    .navbar-brand,
+  .nav-link {
+    color: #009900; /* Cambia color del texto*/
+  }
+  .navbar-logo {
+    margin: 0 auto; /* Empuja el logotipo hacia el centro */
+    display: block; /* Asegura que ocupe todo el ancho disponible */
+    max-height: 40px; /* Ajusta el tamaño máximo del logotipo (puedes cambiarlo según tus necesidades) */
+}
+.iniciales-logo {
+    width: 40px; /* Ajusta el tamaño según tus necesidades */
+    height: 40px; /* Ajusta el tamaño según tus necesidades */
+    background-color: #009900; /* Color de fondo del logo */
+    color: white; /* Color del texto (iniciales) */
+    font-size: 15px; /* Tamaño de fuente de las iniciales */
+    font-weight: bold; /* Grosor de fuente */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%; /* Hace que el logo sea circular */
+}
+.modal-custom-left {
+    
+    position: fixed;
+    top: 0;
+    left: 0;
+    margin: 0;
+    width: auto; 
+}
+.modal-backdrop {
+    background-color: transparent; /* Fondo transparente */
+    backdrop-filter: none; /* No aplicar desenfoque al fondo */
+    opacity: 1; /* Opacidad normal para no oscurecer el fondo */
+}
+.usuario:hover {
+    cursor: pointer;
+}
+#select-location {
+  position: absolute;
+  top: 11%; /* Centra verticalmente */
+  left: 50%; /* Centra horizontalmente */
+  transform: translate(-50%); /* Centra en relación al 50% del tamaño del elemento */
+  z-index: 9999;
+}
+
+.icon {
+  max-width: 70%;
+  max-height: 70%;
+  margin: 4px;
+    }

@@ -1,0 +1,62 @@
+/* Estilos para el formulario de inicio de sesión */
+.card {
+    margin-top: 50px;
+    /* Establecer el color de fondo con transparencia */
+    background-color: rgb(255, 255, 255,0.1); /* 0.8 es la opacidad, puedes ajustar este valor (0.0 a 1.0) para hacerlo más o menos transparente */
+
+}
+
+.card-body {
+    padding: 0px;  
+}
+/* Estilos para palabras email y contraseña */
+.form-label {
+    color: white;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+}
+
+/* Estilos para el botónes */
+.btn-primary {
+    width: 74%;
+    font-family: 'Cormorant Garamond', serif;
+    color: white;
+    background: linear-gradient(180deg, #7500B8, #00cc99); /* Degradado de azul morado a azul verdoso */
+    border: none;
+    border-radius: 10px;
+    padding: 10px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    margin: 4px 2px;
+    cursor: pointer;
+}
+/* Estilos para campos */
+.form-control {
+    width: 94%;
+}
+/* Estilos para alerta */
+.alert-danger {
+    color: white;
+    display: flex;
+    justify-content: center; /* Centra horizontalmente */
+    align-items: center; /* Centra verticalmente */
+    background-color: red; /* Fondo rojo */
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; /* Cambia 24px al tamaño deseado */
+   
+}
+/* Estilos para binvenidos */
+.title{
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: bold;
+    font-size: 24px; /* Cambia 24px al tamaño deseado */
+    color: white;
+    text-align: center; /* Alinea el texto a la izquierda */
+}
+
+
+
+
+  

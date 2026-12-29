@@ -1,0 +1,27 @@
+/* Estilos para la barra de navegación */
+.navbar {
+    display: flex;
+    justify-content: flex-end; /* Alineamos los elementos a la derecha */
+    color: black;
+    border-top: 2px solid white; /* Borde grueso en la parte superior de la barra */
+    border-bottom: 1px solid black; /* Borde grueso en la parte inferior de la barra */
+    padding: 10px; /* Añadimos un poco de espacio alrededor del contenido */
+}
+
+/* Estilos para los elementos de navegación */
+.navbar a {
+    margin: 0 10px; /* Agregamos un margen a los elementos de navegación */
+    color: black; /* Cambiamos el color del texto a negro */
+    text-decoration: none; /* Quitamos el subrayado de los enlaces */
+    font-weight: bold; /* Hacemos que la letra sea más gruesa */
+}
+
+/* Estilos para los elementos de navegación al pasar el cursor por encima */
+.navbar a:hover {
+    color: green; /* Cambiamos el color del texto a verde al pasar el cursor por encima */
+}
+/* Estilos para el logotipo */
+.navbar-logo {
+    margin-right: auto; /* Empuja el logotipo hacia el extremo izquierdo */
+    max-height: 40px; /* Ajusta el tamaño máximo del logotipo (puedes cambiarlo según tus necesidades) */
+}

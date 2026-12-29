@@ -1,0 +1,77 @@
+/* Estilos para el formulario de inicio de sesión */
+.card {
+    margin-top: 50px;
+    /* Establecer el color de fondo con transparencia */
+    background-color: rgb(255, 255, 255,0.1)!important;
+
+}
+.card-body {
+    padding: 0px !important;  
+     
+}
+/* Estilos para palabras email y contraseña */
+.form-label {
+    color: white;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+}
+/* Estilos para campos */
+.form-control {
+    width: 94% !important;
+}
+/* Estilos para el botón "REGISTRARSE" */
+.btn-primary {
+    width: 74%;
+    font-family: 'Cormorant Garamond', serif !important;
+    color: white;
+    background: linear-gradient(180deg, #7500B8, #00cc99); /* Degradado de azul morado a azul verdoso */
+    border: none;
+    border-radius: 10px;
+    padding: 10px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    margin: 4px 2px;
+    cursor: pointer;
+}
+/* Estilos para alerta */
+.alert-danger  {
+    color: white !important;
+    display: flex;
+    justify-content: center; /* Centra horizontalmente */
+    align-items: center; /* Centra verticalmente */
+    background-color: #009900 !important; /* Fondo rojo */
+    font-family: 'Cormorant Garamond', serif !important;
+    font-size: 20px; /* Cambia 24px al tamaño deseado */
+   
+}
+/* Estilos para binvenidos */
+.title{
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: bold;
+    font-size: 24px; /* Cambia 24px al tamaño deseado */
+    color: white;
+    text-align: center; /* Alinea el texto a la izquierda */
+}
+
+.login-link {
+    text-align: center; /* Alinea el texto en el centro */
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; /* Tamaño del texto */
+    margin-top: 1px; /* Espaciado superior */
+    margin-bottom: 1px; 
+    color: black
+}
+
+.login-link a {
+    text-decoration: none; /* Quita el subrayado del enlace */
+    color: #1040b8; /* Color del enlace */
+}
+
+.login-link a:hover {
+    text-decoration: underline; /* Subraya el enlace al pasar el cursor por encima */
+}
+
+
+

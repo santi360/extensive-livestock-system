@@ -1,0 +1,67 @@
+/* Estilos para la sección "home" */
+.home {
+    position: relative;
+    height: calc(100vh - 100px); /* Resta 100px para el espacio de la cabecera */
+    overflow: hidden;
+    display: flex;
+    flex-direction: column; /* Colocar elementos en una columna */
+    justify-content: space-between; /* Espacio entre el contenido y la parte inferior */
+    align-items: center; /* Centrar elementos horizontalmente */
+  }
+  
+  /* Estilos para el botón */
+  .home .lead {
+    display: flex;
+    justify-content: center; /* Centrar horizontalmente el botón */
+    margin-bottom: 20px; /* Agregar un margen inferior */
+  }
+  
+  /* Estilos para el texto "Bienvenidos" */
+.home h2 {
+  font-size: 36px;
+  font-family: Arial, sans-serif; /* Aplicar la fuente Arial */
+  color: white;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5); /* Agregar sombra de texto si lo deseas */
+  margin-bottom: 20px; /* Agregar un margen inferior */
+  text-align: center; /* Centrar el texto horizontalmente */
+}
+
+    
+/* Estilos para el carrusel */
+.carousel {
+    width: 100%;
+    overflow: hidden;
+  }
+  
+  .carousel-slider {
+    display: flex;
+    transition: transform 0.3s ease-in-out;
+  }
+  
+  .slide {
+    min-width: 100%;
+  }
+  
+  /* Estilos para la imagen del carrusel */
+  .slide img {
+    width: 100%;
+    height: auto;
+  }
+  
+  /* Estilos para la sección "home" */
+  .home {
+    position: relative;
+    height: 100vh;
+  }
+  
+  /* Estilos para el contenido del carrusel y la cubierta */
+  .cover {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px;
+    background-color: rgba(0, 0, 0, 0.5);
+    color: white;
+  }
+  
